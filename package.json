@@ -1,0 +1,19 @@
+{
+  "name": "flashrepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gamified understanding of source code via flashcards",
+  "license": "MIT",
+  "repository": "github:elefthei/flashrepo",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs tests/scaffold.test.mjs tests/check.test.mjs tests/serve.test.mjs",
+    "check": "node .claude/skills/flashrepo/check.mjs",
+    "typecheck": "npx --yes -p typescript@5.9.3 tsc -p tsconfig.json",
+    "scaffold": "node .claude/skills/flashrepo/scaffold.mjs",
+    "serve": "node .claude/skills/flashrepo/serve.mjs",
+    "stop": "node .claude/skills/flashrepo/serve.mjs --stop"
+  }
+}

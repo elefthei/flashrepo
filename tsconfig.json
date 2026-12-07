@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "types": []
+  },
+  "files": [".claude/skills/flashrepo/engine/runtime.d.ts", ".claude/skills/flashrepo/engine/runtime.js", ".claude/skills/flashrepo/starter/deck.js"],
+  "include": ["flashrepo/decks/*.js"]
+}
