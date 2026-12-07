@@ -6,7 +6,7 @@ flashrepo is an agent skill. Point it at one part of a codebase and it writes a 
 
 ## Try it
 
-Online: [elefthei.github.io/flashrepo](https://elefthei.github.io/flashrepo/) lists every example, and each example has its own flashcard page, for example [elefthei.github.io/flashrepo/chip-exchange/](https://elefthei.github.io/flashrepo/chip-exchange/). The site is rebuilt from `main` on every push.
+Online: [elefthei.github.io/flashrepo](https://elefthei.github.io/flashrepo/) lists every example, and each example has its own flashcard page, for example [elefthei.github.io/flashrepo/chip-exchange/](https://elefthei.github.io/flashrepo/chip-exchange/). Decks about other repositories have pages too, for example [elefthei.github.io/flashrepo/ticl/](https://elefthei.github.io/flashrepo/ticl/) on the temporal and separation lemmas of [TICL](https://github.com/vellvm/ticl). The site is rebuilt from `main` on every push.
 
 To run it yourself you need Git and Node.js 20 or later.
 
@@ -49,17 +49,22 @@ Each entity gets a card that asks what it is. Each verb an entity uses gets a ca
 | `.claude/skills/flashrepo/` | The skill: `SKILL.md` with three reference files, the engine, and the scripts `scaffold.mjs`, `check.mjs` and `serve.mjs` |
 | `flashrepo/` | The app: `index.html`, a copy of the engine, and `decks/` |
 | `examples/` | Nine USACO 2026 Bronze solutions to try the skill on |
+| `external/<name>/` | Decks about another repository: `decks/` and `source.json`, which names the page title, the repository and the commit the decks cite. The site serves them at `/<name>/` |
 | `tests/` | Tests for the engine and the scripts |
-| `scripts/pages.mjs` | Builds the GitHub Pages site: the examples index and a copy of the app |
+| `scripts/pages.mjs` | Builds the GitHub Pages site: the examples index, the external deck pages and a copy of the app |
+| `scripts/external.mjs` | Fetches each external repository at its commit into `.external/` and checks its decks against it |
 
 ## Development
 
 ```bash
 npm test           # engine, scaffold, check and server tests
 npm run check      # validate the decks in flashrepo/ against the files they cite
+npm run check:external  # fetch each external/<name>/ source at its commit and validate its decks against it
 npm run typecheck  # type-check the engine and the decks (fetches TypeScript through npx)
 npm run pages      # build the GitHub Pages site into _site/
 ```
+
+To publish a deck about another repository, write it there with the skill, copy its `decks/<id>.js` into `external/<name>/decks/`, and add `external/<name>/source.json` with the page `title`, the public `repository` URL and the full `commit` the deck was checked at. When that repository changes, update `commit` and rerun `npm run check:external`; it lists every anchor that moved.
 
 ## Credits and license
 

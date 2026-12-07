@@ -9,5 +9,5 @@
     "types": []
   },
   "files": [".claude/skills/flashrepo/engine/runtime.d.ts", ".claude/skills/flashrepo/engine/runtime.js", ".claude/skills/flashrepo/starter/deck.js"],
-  "include": ["flashrepo/decks/*.js"]
+  "include": ["flashrepo/decks/*.js", "external/*/decks/*.js"]
 }

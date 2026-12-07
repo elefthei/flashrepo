@@ -22,4 +22,5 @@ jobs:
           node-version: "24"
       - run: npm test
       - run: npm run check
+      - run: npm run check:external
       - run: npm run typecheck
