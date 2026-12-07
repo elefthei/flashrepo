@@ -6,7 +6,9 @@ flashrepo is an agent skill. Point it at one part of a codebase and it writes a 
 
 ## Try it
 
-Requirements: Git and Node.js 20 or later.
+Online: [elefthei.github.io/flashrepo](https://elefthei.github.io/flashrepo/) lists every example and opens its deck when it has one. The site is rebuilt from `main` on every push.
+
+To run it yourself you need Git and Node.js 20 or later.
 
 ```bash
 git clone https://github.com/elefthei/flashrepo.git
@@ -48,6 +50,7 @@ Each entity gets a card that asks what it is. Each verb an entity uses gets a ca
 | `flashrepo/` | The app: `index.html`, a copy of the engine, and `decks/` |
 | `examples/` | Nine USACO 2026 Bronze solutions to try the skill on |
 | `tests/` | Tests for the engine and the scripts |
+| `scripts/pages.mjs` | Builds the GitHub Pages site: the examples index and a copy of the app |
 
 ## Development
 
@@ -55,6 +58,7 @@ Each entity gets a card that asks what it is. Each verb an entity uses gets a ca
 npm test           # engine, scaffold, check and server tests
 npm run check      # validate the decks in flashrepo/ against the files they cite
 npm run typecheck  # type-check the engine and the decks (fetches TypeScript through npx)
+npm run pages      # build the GitHub Pages site into _site/
 ```
 
 ## Credits and license
