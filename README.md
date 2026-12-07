@@ -6,7 +6,7 @@ flashrepo is an agent skill. Point it at one part of a codebase and it writes a 
 
 ## Try it
 
-Online: [elefthei.github.io/flashrepo](https://elefthei.github.io/flashrepo/) lists every example and opens its deck when it has one. The site is rebuilt from `main` on every push.
+Online: [elefthei.github.io/flashrepo](https://elefthei.github.io/flashrepo/) lists every example, and each example has its own flashcard page, for example [elefthei.github.io/flashrepo/chip-exchange/](https://elefthei.github.io/flashrepo/chip-exchange/). The site is rebuilt from `main` on every push.
 
 To run it yourself you need Git and Node.js 20 or later.
 
@@ -16,7 +16,7 @@ cd flashrepo
 npm run serve
 ```
 
-Open `http://localhost:4330/flashrepo/`. The repository ships one deck, `chip-exchange`, written with the skill from `examples/chip-exchange`. `npm run stop` stops the server.
+Open `http://localhost:4330/flashrepo/`. The repository ships one deck for each example in `examples/`, each written with the skill from that example's folder. `npm run stop` stops the server.
 
 The server listens on `0.0.0.0:4330`, so a phone on the same network can open the address printed under "your network". To keep the cards on your machine, run `npm run serve -- --host 127.0.0.1`.
 
@@ -63,4 +63,4 @@ npm run pages      # build the GitHub Pages site into _site/
 
 ## Credits and license
 
-The code is under the MIT license (`LICENSE`). The explanations and solutions in `examples/` are by Stefan Dascalescu and come from [USACO Solutions](https://usaco-solutions.com/), which permits reuse with attribution to the original author; the MIT license does not cover them. The deck `flashrepo/decks/chip-exchange.js` is derived from one of them.
+The code is under the MIT license (`LICENSE`). The explanations and solutions in `examples/` are by Stefan Dascalescu and come from [USACO Solutions](https://usaco-solutions.com/), which permits reuse with attribution to the original author; the MIT license does not cover them. The decks in `flashrepo/decks/` are derived from them.

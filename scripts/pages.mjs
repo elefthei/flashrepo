@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-// Builds the GitHub Pages site: an index of every example and a copy of the flashcard app.
+// Builds the GitHub Pages site: an index of every example, one flashcard page per example, and the flashcard app.
 //   node scripts/pages.mjs [OUT]    (default: _site at the repository root)
 // OUT/index.html lists each examples/<name>/ folder in the order examples/README.md names them, with the title, first
-// paragraph and link list of its README.md, and links to the deck whose subject is examples/<name> when the app has
-// one. OUT/cards/ is a copy of the app folder flashrepo/. Source links point at the repository on GitHub.
+// paragraph and link list of its README.md. OUT/cards/ is a copy of the app folder flashrepo/ with every deck. When the
+// app has a deck whose subject is examples/<name>, OUT/<name>/ is a page that opens that deck alone, using the engine
+// and deck file in OUT/cards/. Source links point at the repository on GitHub.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { APP_DIR, deckIds } from "../.claude/skills/flashrepo/app.mjs";
+import { APP_DIR, deckIds, syncDeckScripts } from "../.claude/skills/flashrepo/app.mjs";
 import { loadDeckFile, loadEngine } from "../.claude/skills/flashrepo/check.mjs";
+import { indexPage } from "../.claude/skills/flashrepo/scaffold.mjs";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const EXAMPLES = join(ROOT, "examples");
@@ -115,7 +117,7 @@ ${examples.join("\n")}
 const card = ({ name, title, summary, links }, deck) => {
   const base = blob(`examples/${name}/`);
   const action = deck
-    ? `<a class="deck" href="./${CARDS}/#${esc(deck.id)}">Flashcards: ${deck.cards} cards</a>`
+    ? `<a class="deck" href="./${esc(name)}/">Flashcards: ${deck.cards} cards</a>`
     : `<p class="no-deck">No deck yet. Make one with <code>/flashrepo examples/${esc(name)}</code>.</p>`;
   return `        <li><article id="${esc(name)}">
           <h2><a href="${esc(tree(`examples/${name}`))}">${esc(title)}</a></h2>
@@ -133,12 +135,24 @@ const position = name => (index.includes(`(${name}/)`) ? index.indexOf(`(${name}
 const names = readdirSync(EXAMPLES)
   .filter(name => statSync(join(EXAMPLES, name)).isDirectory())
   .sort((a, b) => position(a) - position(b) || a.localeCompare(b));
+if (names.includes(CARDS)) throw new Error(`examples/${CARDS}: the site keeps the app at /${CARDS}/; rename the example`);
 const decks = decksBySubject();
 const examples = names.map(readExample);
+
+// The app's own page, reduced to one deck and pointed at the engine and deck files in /cards/.
+const deckPage = deck => syncDeckScripts(indexPage(deck.title), [deck.id]).replaceAll('src="./', `src="../${CARDS}/`);
 
 mkdirSync(out, { recursive: true });
 rmSync(join(out, CARDS), { recursive: true, force: true });
 cpSync(join(ROOT, APP_DIR), join(out, CARDS), { recursive: true });
+let pages = 0;
+for (const { name } of examples) {
+  const deck = decks.get(`examples/${name}`);
+  rmSync(join(out, name), { recursive: true, force: true });
+  if (!deck) continue;
+  mkdirSync(join(out, name));
+  writeFileSync(join(out, name, "index.html"), deckPage(deck));
+  pages++;
+}
 writeFileSync(join(out, "index.html"), page({ intro, examples: examples.map(example => card(example, decks.get(`examples/${example.name}`))) }));
-const withDeck = examples.filter(example => decks.has(`examples/${example.name}`)).length;
-console.log(`flashrepo: site in ${out}: ${examples.length} examples, ${withDeck} with a deck; app in ${CARDS}/`);
+console.log(`flashrepo: site in ${out}: ${examples.length} examples, ${pages} with a flashcard page; all decks in ${CARDS}/`);
